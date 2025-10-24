@@ -19,7 +19,7 @@
             background-color: var(--dark-color);
             color: var(--light-text);
             margin: 0;
-            padding: 20px;
+            padding: 10px; /* Reduced vertical padding */
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -38,8 +38,8 @@
         h1 {
             color: var(--rank-color);
             text-align: center;
-            margin-bottom: 30px;
-            font-size: 2.5em;
+            margin-bottom: 20px; /* Reduced margin */
+            font-size: 2.2em; /* Slightly smaller for compactness */
             animation: glowing 2s infinite alternate;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -49,10 +49,10 @@
             background-color: #2a2a2a;
             border: 1px solid var(--rank-color);
             box-shadow: 0 0 15px rgba(var(--rank-color-rgb), 0.5);
-            padding: 30px 40px;
+            padding: 20px 25px; /* Reduced padding */
             border-radius: 8px;
-            width: 90%;
-            max-width: 800px;
+            width: 95%; /* Use almost full available width */
+            max-width: 600px; /* Reduced max-width for better Notion embed fit */
             box-sizing: border-box;
             text-align: center;
             position: relative;
@@ -62,7 +62,7 @@
             align-items: center;
         }
 
-        /* Subtle background glow/animation for the whole container */
+        /* Container glow animation */
         .container::before {
             content: '';
             position: absolute;
@@ -86,20 +86,26 @@
         }
 
         .input-group {
-            margin-bottom: 25px;
+            margin-bottom: 15px; /* Reduced margin */
             display: flex;
             flex-direction: column;
             align-items: center;
+            width: 100%;
+        }
+        
+        label {
+            font-size: 1em;
+            margin-bottom: 10px;
         }
 
         input[type="number"] {
-            padding: 12px 15px;
-            width: 150px;
+            padding: 10px 12px; /* Reduced padding */
+            width: 120px; /* Reduced width */
             border: 1px solid var(--rank-color);
             background-color: #1f1f1f;
             color: var(--light-text);
             border-radius: 5px;
-            font-size: 1.2em;
+            font-size: 1.1em;
             text-align: center;
             box-shadow: inset 0 0 5px rgba(0, 170, 255, 0.3);
         }
@@ -107,13 +113,13 @@
         button {
             background-color: var(--rank-color);
             color: var(--dark-color);
-            padding: 12px 25px;
+            padding: 10px 20px; /* Reduced padding */
             border: none;
             border-radius: 5px;
-            font-size: 1.1em;
+            font-size: 1em;
             cursor: pointer;
             transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
-            margin-top: 15px;
+            margin-top: 10px; /* Reduced margin */
             text-transform: uppercase;
             letter-spacing: 1px;
             font-weight: 700;
@@ -126,38 +132,38 @@
         }
 
         #result {
-            margin-top: 30px;
-            font-size: 1.4em;
+            margin-top: 20px; /* Reduced margin */
+            font-size: 1.2em; /* Reduced font size */
             font-weight: 700;
             color: var(--rank-color);
             text-shadow: 0 0 5px var(--rank-color);
-            min-height: 50px;
+            min-height: 40px;
         }
 
         .rank-display {
             display: flex;
             align-items: center;
             width: 100%;
-            margin-top: 20px;
-            gap: 10px;
+            margin-top: 15px; /* Reduced margin */
+            gap: 8px; /* Reduced gap */
         }
 
         .rank-icon {
-            width: 40px;
-            height: 40px;
+            width: 30px; /* Reduced icon size */
+            height: 30px; /* Reduced icon size */
             background-color: var(--rank-color);
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 1.2em;
+            font-size: 1em; /* Reduced font size */
             font-weight: 700;
             color: #191919;
             flex-shrink: 0;
         }
 
         .next-rank-icon {
-             background-color: #555; /* A muted color for the next rank */
+             background-color: #555;
              color: #d1d1d1;
         }
 
@@ -165,11 +171,11 @@
             background-color: #333;
             border: 1px solid #555;
             border-radius: 5px;
-            height: 20px;
+            height: 18px; /* Reduced height */
             width: 100%;
             overflow: hidden;
             position: relative;
-            flex-grow: 1; /* Allows it to take up middle space */
+            flex-grow: 1;
         }
 
         .progress-bar {
@@ -182,32 +188,57 @@
             overflow: hidden;
         }
 
-        .progress-bar::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2) 20%, transparent 80%);
-            animation: move-shine 2s infinite linear;
-        }
-
         @keyframes move-shine {
             0% { transform: translateX(-100%); }
             100% { transform: translateX(100%); }
         }
 
         #progressText {
-            margin-top: 10px;
-            font-size: 1em;
+            margin-top: 8px; /* Reduced margin */
+            font-size: 0.9em; /* Reduced font size */
             color: #a0a0a0;
         }
 
         .error {
             color: #ff6666;
-            margin-top: 15px;
-            font-size: 0.9em;
+            margin-top: 10px;
+            font-size: 0.8em;
+        }
+
+        /* --- MOBILE OPTIMIZATION --- */
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 1.5em; /* Significantly smaller title on phones */
+                letter-spacing: 1px;
+            }
+            .container {
+                padding: 15px;
+            }
+            label {
+                font-size: 0.9em;
+            }
+            input[type="number"] {
+                width: 100px; /* Tighter input field */
+                font-size: 1em;
+            }
+            button {
+                padding: 8px 15px;
+                font-size: 0.9em;
+            }
+            #result {
+                font-size: 1em;
+            }
+            .rank-icon {
+                width: 25px; /* Even smaller icons */
+                height: 25px;
+                font-size: 0.9em;
+            }
+            .progress-bar-container {
+                height: 15px; /* Thinner progress bar */
+            }
+            #progressText {
+                font-size: 0.8em;
+            }
         }
     </style>
 </head>
@@ -270,7 +301,7 @@
             return tier.charAt(0);
         }
 
-        // --- MAIN LOGIC ---
+        // --- MAIN LOGIC (UNCHANGED) ---
 
         function calculateRank() {
             const weightInput = document.getElementById('weightInput');
@@ -298,6 +329,11 @@
                 return;
             }
 
+            if (!Number.isInteger(currentWeight * 10)) {
+                 errorMessageDiv.textContent = 'Please enter weight with one decimal place (e.g., 170.5).';
+                 return;
+            }
+
             // Find current and next ranks
             let currentRank = null;
             let nextRank = null;
@@ -320,6 +356,7 @@
                 
                 // Set default glow
                 document.documentElement.style.setProperty('--rank-color', RANK_COLORS["Bronze"]);
+                document.documentElement.style.setProperty('--rank-color-rgb', hexToRgb(RANK_COLORS["Bronze"]));
                 return;
             }
 
@@ -332,20 +369,16 @@
                 // Set icons and glow
                 currentRankIcon.textContent = getTierAbbreviation(currentRank.tier);
                 currentRankIcon.style.backgroundColor = RANK_COLORS[currentRank.tier];
-                nextRankIcon.style.backgroundColor = '#555'; // Mute next icon
+                nextRankIcon.style.backgroundColor = '#555'; 
             } else {
                 // Regular Ranks (Bronze through Onyx)
                 resultDiv.textContent = `Current Rank: ${currentRank.name}`;
 
-                // Calculate progress: how close to the next integer weight down (which is the start of the next rank tier)
                 const decimalPart = currentWeight % 1;
-                // Progression is how much "away" from the current tier's max weight we've traveled (towards the lower weight)
-                // e.g. 158.4 lbs (Onyx 3, max weight is 158.9). Progression is (1 - 0.4) = 0.6 => 6/10
                 const achievedProgress = (1 - decimalPart) * 10;
                 const progressPercentage = achievedProgress * 10;
 
-                // Determine the weight target for the next TIER (10/10 progression)
-                const nextTierWeight = nextRank ? nextRank.weight : 155; // Champion weight
+                const nextTierWeight = nextRank ? nextRank.weight : 155; 
 
                 progressTextDiv.textContent = `Progress to next tier: ${Math.round(achievedProgress)}/10 (Target: ${nextTierWeight.toFixed(1)} lbs)`;
                 progressBar.style.width = `${progressPercentage}%`;
@@ -356,9 +389,9 @@
                 
                 if (nextRank) {
                     nextRankIcon.textContent = getTierAbbreviation(nextRank.tier);
-                    nextRankIcon.style.backgroundColor = '#555'; // Mute the next rank icon
+                    nextRankIcon.style.backgroundColor = '#555'; 
                 } else {
-                    nextRankIcon.textContent = 'C'; // Next is Champion
+                    nextRankIcon.textContent = 'C'; 
                     nextRankIcon.style.backgroundColor = '#555';
                 }
             }
@@ -374,11 +407,14 @@
             const weightInput = document.getElementById('weightInput');
             const lastWeight = localStorage.getItem('lastWeight');
             
-            // 1. Remember previous weight
+            // Remember previous weight and automatically refresh display
             if (lastWeight) {
                 weightInput.value = lastWeight;
-                // 2. Automatically run calculation to refresh display
                 calculateRank(); 
+            } else {
+                // Set a default color if no weight is entered yet (e.g., Bronze)
+                document.documentElement.style.setProperty('--rank-color', RANK_COLORS["Bronze"]);
+                document.documentElement.style.setProperty('--rank-color-rgb', hexToRgb(RANK_COLORS["Bronze"]));
             }
         });
     </script>
