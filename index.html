@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUISE CONTROL TO CHAMPION</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+        /* Default Colors (Will be overridden by JS) */
+        :root {
+            --rank-color: #00f0ff; /* Default Halo Cyan */
+            --dark-color: #191919;
+            --light-text: #d1d1d1;
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background-color: var(--dark-color);
+            color: var(--light-text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        @keyframes glowing {
+            0% { text-shadow: 0 0 5px var(--rank-color), 0 0 10px var(--rank-color); }
+            50% { text-shadow: 0 0 10px var(--rank-color), 0 0 20px var(--rank-color), 0 0 30px var(--rank-color); }
+            100% { text-shadow: 0 0 5px var(--rank-color), 0 0 10px var(--rank-color); }
+        }
+
+        h1 {
+            color: var(--rank-color);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            animation: glowing 2s infinite alternate;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            background-color: #2a2a2a;
+            border: 1px solid var(--rank-color);
+            box-shadow: 0 0 15px rgba(var(--rank-color-rgb), 0.5);
+            padding: 30px 40px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 800px;
+            box-sizing: border-box;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Subtle background glow/animation for the whole container */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--rank-color), #2a2a2a, var(--rank-color));
+            background-size: 400% 400%;
+            z-index: -1;
+            filter: blur(8px);
+            opacity: 0.6;
+            animation: animateGlow 10s ease infinite;
+            border-radius: 10px;
+        }
+
+        @keyframes animateGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input[type="number"] {
+            padding: 12px 15px;
+            width: 150px;
+            border: 1px solid var(--rank-color);
+            background-color: #1f1f1f;
+            color: var(--light-text);
+            border-radius: 5px;
+            font-size: 1.2em;
+            text-align: center;
+            box-shadow: inset 0 0 5px rgba(0, 170, 255, 0.3);
+        }
+
+        button {
+            background-color: var(--rank-color);
+            color: var(--dark-color);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        button:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(var(--rank-color-rgb), 0.4);
+        }
+
+        #result {
+            margin-top: 30px;
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--rank-color);
+            text-shadow: 0 0 5px var(--rank-color);
+            min-height: 50px;
+        }
+
+        .rank-display {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .rank-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--rank-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #191919;
+            flex-shrink: 0;
+        }
+
+        .next-rank-icon {
+             background-color: #555; /* A muted color for the next rank */
+             color: #d1d1d1;
+        }
+
+        .progress-bar-container {
+            background-color: #333;
+            border: 1px solid #555;
+            border-radius: 5px;
+            height: 20px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            flex-grow: 1; /* Allows it to take up middle space */
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: var(--rank-color);
+            border-radius: 5px;
+            transition: width 0.5s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2) 20%, transparent 80%);
+            animation: move-shine 2s infinite linear;
+        }
+
+        @keyframes move-shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        #progressText {
+            margin-top: 10px;
+            font-size: 1em;
+            color: #a0a0a0;
+        }
+
+        .error {
+            color: #ff6666;
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <h1>CRUISE CONTROL TO CHAMPION</h1>
+    <div class="container">
+        <div class="input-group">
+            <label for="weightInput">Enter Your Current Weight (lbs):</label>
+            <input type="number" id="weightInput" step="0.1" placeholder="e.g., 170.5">
+            <button onclick="calculateRank()">Calculate Rank</button>
+        </div>
+        <div id="result"></div>
+
+        <div class="rank-display">
+            <div class="rank-icon" id="currentRankIcon">?</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="rank-icon next-rank-icon" id="nextRankIcon">?</div>
+        </div>
+        <div id="progressText"></div>
+        <div class="error" id="errorMessage"></div>
+    </div>
+
+    <script>
+        // --- DATA SETUP ---
+        const RANK_COLORS = {
+            "Bronze": "#ff5208",
+            "Silver": "#ffffff",
+            "Gold": "#ff9900",
+            "Platinum": "#ade0ff",
+            "Diamond": "#1c59ff",
+            "Onyx": "#7e2eff",
+            "Champion": "#ff1f57"
+        };
+
+        const ranks = [
+            // Ordered by weight descending
+            { name: "Bronze 1", tier: "Bronze", weight: 185 }, { name: "Bronze 2", tier: "Bronze", weight: 184 }, { name: "Bronze 3", tier: "Bronze", weight: 183 }, { name: "Bronze 4", tier: "Bronze", weight: 182 }, { name: "Bronze 5", tier: "Bronze", weight: 181 },
+            { name: "Silver 1", tier: "Silver", weight: 180 }, { name: "Silver 2", tier: "Silver", weight: 179 }, { name: "Silver 3", tier: "Silver", weight: 178 }, { name: "Silver 4", tier: "Silver", weight: 177 }, { name: "Silver 5", tier: "Silver", weight: 176 },
+            { name: "Gold 1", tier: "Gold", weight: 175 }, { name: "Gold 2", tier: "Gold", weight: 174 }, { name: "Gold 3", tier: "Gold", weight: 173 }, { name: "Gold 4", tier: "Gold", weight: 172 }, { name: "Gold 5", tier: "Gold", weight: 171 },
+            { name: "Platinum 1", tier: "Platinum", weight: 170 }, { name: "Platinum 2", tier: "Platinum", weight: 169 }, { name: "Platinum 3", tier: "Platinum", weight: 168 }, { name: "Platinum 4", tier: "Platinum", weight: 167 }, { name: "Platinum 5", tier: "Platinum", weight: 166 },
+            { name: "Diamond 1", tier: "Diamond", weight: 165 }, { name: "Diamond 2", tier: "Diamond", weight: 164 }, { name: "Diamond 3", tier: "Diamond", weight: 163 }, { name: "Diamond 4", tier: "Diamond", weight: 162 }, { name: "Diamond 5", tier: "Diamond", weight: 161 },
+            { name: "Onyx 1", tier: "Onyx", weight: 160 }, { name: "Onyx 2", tier: "Onyx", weight: 159 }, { name: "Onyx 3", tier: "Onyx", weight: 158 }, { name: "Onyx 4", tier: "Onyx", weight: 157 }, { name: "Onyx 5", tier: "Onyx", weight: 156 },
+            { name: "Champion", tier: "Champion", weight: 155 }
+        ];
+
+        // --- HELPER FUNCTIONS ---
+
+        function hexToRgb(hex) {
+            const bigint = parseInt(hex.slice(1), 16);
+            const r = (bigint >> 16) & 255;
+            const g = (bigint >> 8) & 255;
+            const b = bigint & 255;
+            return `${r}, ${g}, ${b}`;
+        }
+
+        function getTierAbbreviation(tier) {
+            if (tier === "Champion") return "C";
+            return tier.charAt(0);
+        }
+
+        // --- MAIN LOGIC ---
+
+        function calculateRank() {
+            const weightInput = document.getElementById('weightInput');
+            const resultDiv = document.getElementById('result');
+            const progressBar = document.getElementById('progressBar');
+            const progressTextDiv = document.getElementById('progressText');
+            const errorMessageDiv = document.getElementById('errorMessage');
+            const currentRankIcon = document.getElementById('currentRankIcon');
+            const nextRankIcon = document.getElementById('nextRankIcon');
+
+            // Clear previous state
+            errorMessageDiv.textContent = '';
+            resultDiv.textContent = '';
+            progressTextDiv.textContent = '';
+            progressBar.style.width = '0%';
+            currentRankIcon.textContent = '?';
+            nextRankIcon.textContent = '?';
+            
+            // Get weight and save to local storage
+            let currentWeight = parseFloat(weightInput.value);
+            localStorage.setItem('lastWeight', weightInput.value);
+
+            if (isNaN(currentWeight) || currentWeight <= 0) {
+                errorMessageDiv.textContent = 'Please enter a valid positive weight.';
+                return;
+            }
+
+            // Find current and next ranks
+            let currentRank = null;
+            let nextRank = null;
+            let currentRankIndex = -1;
+
+            for (let i = 0; i < ranks.length; i++) {
+                if (currentWeight >= ranks[i].weight) {
+                    currentRank = ranks[i];
+                    currentRankIndex = i;
+                    nextRank = ranks[i + 1] || null;
+                    break;
+                }
+            }
+
+            // Handle edge cases (Below Bronze 1 and Champion)
+            if (!currentRank) {
+                // Below Bronze 1
+                resultDiv.textContent = `Current Rank: Below Bronze 1`;
+                progressTextDiv.textContent = `You are currently ${currentWeight.toFixed(1)} lbs. Your journey begins at 185.0 lbs!`;
+                
+                // Set default glow
+                document.documentElement.style.setProperty('--rank-color', RANK_COLORS["Bronze"]);
+                return;
+            }
+
+            if (currentRank.name === "Champion") {
+                // Champion
+                resultDiv.textContent = `Current Rank: ${currentRank.name}`;
+                progressTextDiv.textContent = `You are the Champion at ${currentWeight.toFixed(1)} lbs!`;
+                progressBar.style.width = '100%';
+                
+                // Set icons and glow
+                currentRankIcon.textContent = getTierAbbreviation(currentRank.tier);
+                currentRankIcon.style.backgroundColor = RANK_COLORS[currentRank.tier];
+                nextRankIcon.style.backgroundColor = '#555'; // Mute next icon
+            } else {
+                // Regular Ranks (Bronze through Onyx)
+                resultDiv.textContent = `Current Rank: ${currentRank.name}`;
+
+                // Calculate progress: how close to the next integer weight down (which is the start of the next rank tier)
+                const decimalPart = currentWeight % 1;
+                // Progression is how much "away" from the current tier's max weight we've traveled (towards the lower weight)
+                // e.g. 158.4 lbs (Onyx 3, max weight is 158.9). Progression is (1 - 0.4) = 0.6 => 6/10
+                const achievedProgress = (1 - decimalPart) * 10;
+                const progressPercentage = achievedProgress * 10;
+
+                // Determine the weight target for the next TIER (10/10 progression)
+                const nextTierWeight = nextRank ? nextRank.weight : 155; // Champion weight
+
+                progressTextDiv.textContent = `Progress to next tier: ${Math.round(achievedProgress)}/10 (Target: ${nextTierWeight.toFixed(1)} lbs)`;
+                progressBar.style.width = `${progressPercentage}%`;
+
+                // Set icons
+                currentRankIcon.textContent = getTierAbbreviation(currentRank.tier);
+                currentRankIcon.style.backgroundColor = RANK_COLORS[currentRank.tier];
+                
+                if (nextRank) {
+                    nextRankIcon.textContent = getTierAbbreviation(nextRank.tier);
+                    nextRankIcon.style.backgroundColor = '#555'; // Mute the next rank icon
+                } else {
+                    nextRankIcon.textContent = 'C'; // Next is Champion
+                    nextRankIcon.style.backgroundColor = '#555';
+                }
+            }
+            
+            // Global glow/color update based on current rank tier
+            const colorHex = RANK_COLORS[currentRank.tier];
+            document.documentElement.style.setProperty('--rank-color', colorHex);
+            document.documentElement.style.setProperty('--rank-color-rgb', hexToRgb(colorHex));
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const weightInput = document.getElementById('weightInput');
+            const lastWeight = localStorage.getItem('lastWeight');
+            
+            // 1. Remember previous weight
+            if (lastWeight) {
+                weightInput.value = lastWeight;
+                // 2. Automatically run calculation to refresh display
+                calculateRank(); 
+            }
+        });
+    </script>
+</body>
+</html>
